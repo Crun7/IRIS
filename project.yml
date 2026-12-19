@@ -1,0 +1,22 @@
+include:
+  - project-system.yml
+options:
+  deploymentTarget:
+    iOS: '26.0'
+packages:
+  VocelloMetal4Core:
+    path: Vendor/VocelloMetal4Core
+targets:
+  Iris:
+    sources:
+      - path: Vendor/VocelloMetal4Core/Sources/VocelloMetal4Core/Shaders
+    dependencies:
+      - package: VocelloMetal4Core
+        product: VocelloMetal4Core
+    settings:
+      base:
+        MTL_LANGUAGE_REVISION: Metal40
+        MTL_FAST_MATH: NO
+        MTL_MATH_MODE: SAFE
+        MTL_MATH_FP32_FUNCTIONS: PRECISE
+        EXCLUDED_SOURCE_FILE_NAMES[sdk=iphonesimulator*]: "*.metal"

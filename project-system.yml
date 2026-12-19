@@ -1,0 +1,137 @@
+name: Iris
+options:
+  bundleIdPrefix: com.example.iris
+  deploymentTarget:
+    iOS: '18.0'
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+packages:
+  IrisWhisper:
+    path: Vendor/IrisWhisper
+  IrisSpeech:
+    path: Vendor/IrisSpeech
+  Wearables:
+    url: https://github.com/meta/meta-wearables-dat-ios
+    exactVersion: 1.2.0
+  WebRTC:
+    url: https://github.com/stasel/WebRTC
+    exactVersion: 159.0.0
+  IrisH264:
+    path: Vendor/IrisH264
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: targeted
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEVELOPMENT_LANGUAGE: en
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+targets:
+  Iris:
+    type: application
+    platform: iOS
+    sources: [App, Sources/IrisCore, Resources]
+    dependencies:
+      - package: IrisSpeech
+        product: IrisSpeech
+      - package: IrisWhisper
+        product: whisper
+      - package: Wearables
+        product: MWDATCore
+      - package: Wearables
+        product: MWDATCamera
+      - package: WebRTC
+        product: WebRTC
+      - package: IrisH264
+        product: IrisH264
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER)
+        IRIS_DEVICE_INFO: Config/WiFi.plist
+        IRIS_DEVICE_ENTITLEMENTS: Config/WiFi.entitlements
+        "INFOPLIST_FILE[sdk=iphoneos*]": "$(IRIS_DEVICE_INFO)"
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": "$(IRIS_DEVICE_ENTITLEMENTS)"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_EMIT_LOC_STRINGS: NO
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Iris
+        IrisDotShortcut: "$(IRIS_DOT_SHORTCUT)"
+        IrisDotAlias: "$(IRIS_DOT_ALIAS)"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [iris-dat]
+        MWDAT:
+          AppLinkURLScheme: "iris-dat://"
+          MetaAppID: "$(META_APP_ID)"
+          ClientToken: "$(CLIENT_TOKEN)"
+          TeamID: "$(DEVELOPMENT_TEAM)"
+          Analytics:
+            OptOut: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSBluetoothAlwaysUsageDescription: Connect to your glasses to use their camera.
+        NSBluetoothPeripheralUsageDescription: Connect to your glasses using Bluetooth.
+        NSLocalNetworkUsageDescription: Receive the camera preview from your glasses over a local network.
+        NSBonjourServices: [_bonjour._tcp]
+        NSLocationWhenInUseUsageDescription: During foreground chats, Iris can share your approximate location and time with GPT. Apple Maps uses location for landmarks and walking directions. Pausing or leaving stops updates.
+        NSCameraUsageDescription: Ask GPT about what the phone camera sees, choose a photo to review, or share live video during a Live call you start.
+        NSMicrophoneUsageDescription: Regular chats transcribe on this iPhone. Live streams your microphone to OpenAI only during a call you start.
+        NSSpeechRecognitionUsageDescription: Transcribe speech on this iPhone. Iris sends text and selected images to GPT.
+        UIBackgroundModes: [audio, bluetooth-central, bluetooth-peripheral, external-accessory]
+        UISupportedExternalAccessoryProtocols: [com.meta.ar.wearable]
+        UILaunchScreen: {}
+        UIAppFonts: [IrisSerif.ttf]
+        UIUserInterfaceStyle: Light
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+  IrisTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: IOSUnitTests
+      - path: docs/fixtures/metro.jpg
+        buildPhase: resources
+      - path: docs/fixtures/clock.jpg
+        buildPhase: resources
+    dependencies:
+      - target: Iris
+      - package: Wearables
+        product: MWDATMockDevice
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER).tests
+  IrisUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Iris
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER).uitests
+schemes:
+  Iris:
+    build:
+      targets:
+        Iris: all
+    run:
+      config: Debug
+    test:
+      targets:
+        - name: IrisTests
+        - name: IrisUITests
+      gatherCoverageData: false

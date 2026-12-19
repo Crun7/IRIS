@@ -1,0 +1,3 @@
+/* English is the source language. Format strings use the device’s local nickname. */
+"Call %@" = "Call %@";
+"Say “%@” to call" = "Say “%@” to call";

@@ -1,0 +1,12 @@
+// Copy this file to Local.xcconfig only on the signing Mac.
+// Select your development team under Xcode Settings > Apple Accounts.
+DEVELOPMENT_TEAM[sdk=iphoneos*] = YOURTEAMID
+APP_IDENTIFIER[sdk=iphoneos*] = com.example.iris.CHANGE-ME
+// In DAT Developer Mode, META_APP_ID and CLIENT_TOKEN stay unset.
+
+// Optional. Use only after creating and verifying your own ChatGPT Dot call shortcut.
+// IRIS_DOT_SHORTCUT[sdk=iphoneos*] = Call Dot
+// Optional label for that shortcut. The shortcut itself selects the destination.
+// IRIS_DOT_ALIAS[sdk=iphoneos*] = Nova
+// Optional local consent. An update may discard unsaved temporary chat.
+// IRIS_ALLOW_REPLACE_RUNNING = YES

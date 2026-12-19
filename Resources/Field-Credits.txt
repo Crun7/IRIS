@@ -1,0 +1,7 @@
+SUPERGLASSES: Benchmarking Vision Language Models as Intelligent Agents for AI Smart Glasses
+Zhuohang Jiang, Xu Yuan, Haohao Qu, Shanru Lin, Kanglong Liu, Wenqi Fan, Qing Li
+https://github.com/xandery-geek/SuperGlasses
+https://huggingface.co/datasets/xandery/SuperGlasses
+Revision 401ae6fd463e335b21d6a133fbb6c535ecd525c8
+Image IDs 1847 and 2907. Resized JPEG with metadata removed. Questions rewritten for this evaluation.
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,7 @@
+"NSBluetoothAlwaysUsageDescription" = "连接你选择的眼镜，获取佩戴者视角。";
+"NSBluetoothPeripheralUsageDescription" = "连接你的蓝牙眼镜。";
+"NSCameraUsageDescription" = "用手机视野向 GPT 提问、选取画面供你确认分享，或在你开始的 Live 通话中实时共享画面。";
+"NSLocalNetworkUsageDescription" = "通过本地网络和你的眼镜传输相机画面。";
+"NSLocationWhenInUseUsageDescription" = "前台提问时，Iris 按所选模式将约略位置与时间交给 GPT。查地标或步行路线时 Apple 地图会使用位置。暂停或离开后不再定位。";
+"NSMicrophoneUsageDescription" = "普通对话在本机识别语音。只有在你开始的 Live 通话中，麦克风声音才会实时传给 OpenAI。";
+"NSSpeechRecognitionUsageDescription" = "在本机把问题转成文字，Iris 只将文字和所选画面发给 GPT。";

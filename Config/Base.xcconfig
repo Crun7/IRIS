@@ -1,0 +1,5 @@
+// Personal team may be selected locally. Never store credentials here.
+APP_IDENTIFIER = com.example.iris.voice
+MARKETING_VERSION = 0.3.0
+CURRENT_PROJECT_VERSION = 15
+#include? "Local.xcconfig"
